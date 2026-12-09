@@ -55,8 +55,8 @@ jobs:
           image: google-cpi-registry-image
           params:
             google_project: cloud-foundry-310819
-            google_region: us-east1
-            google_zone: us-east1-b
+            google_region: us-central1
+            google_zone: us-central1-b
             google_json_key_data: ((gcp_json_key))
             google_auto_network: master-auto
             google_manual_network: master-manual
@@ -83,8 +83,8 @@ jobs:
         params:
           cpi_source_branch:              master
           google_project:                 cloud-foundry-310819
-          google_region:                  us-east1
-          google_zone:                    us-east1-b
+          google_region:                  us-central1
+          google_zone:                    us-central1-b
           google_test_bucket_name:        bosh-gcp-cpi-release-pipeline-director-env
           google_subnetwork_range:        "10.0.0.0/24"
           google_subnetwork_gw:           "10.0.0.1"
@@ -145,8 +145,8 @@ jobs:
                 image: google-cpi-registry-image
                 params:
                   google_project:                 cloud-foundry-310819
-                  google_region:                  us-east1
-                  google_zone:                    us-east1-b
+                  google_region:                  us-central1
+                  google_zone:                    us-central1-b
                   cpi_source_branch:              master
                   google_test_bucket_name:        bosh-gcp-cpi-release-pipeline-director-env
                   google_subnetwork_range:        "10.0.0.0/24"
@@ -485,8 +485,8 @@ resources:
         credentials: ((gcp_json_key))
       vars:
         google_project:           cloud-foundry-310819
-        google_region:            us-east1
-        google_zone:              us-east1-b
+        google_region:            us-central1
+        google_zone:              us-central1-b
         google_json_key_data:     ((gcp_json_key))
         google_subnetwork_range:  "10.0.0.0/24"
         google_firewall_internal: google-cpi-ci-firewall-internal
@@ -504,8 +504,8 @@ resources:
         credentials: ((gcp_json_key))
       vars:
         google_project:           cloud-foundry-310819
-        google_region:            us-east1
-        google_zone:              us-east1-b
+        google_region:            us-central1
+        google_zone:              us-central1-b
         google_json_key_data:     ((gcp_json_key))
         prefix:                   master
 
