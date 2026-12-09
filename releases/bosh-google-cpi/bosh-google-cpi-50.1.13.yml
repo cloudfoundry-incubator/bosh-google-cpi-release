@@ -1,0 +1,33 @@
+name: bosh-google-cpi
+version: 50.1.13
+commit_hash: 6603170c
+uncommitted_changes: false
+jobs:
+- name: google_cpi
+  version: 2c62632a7fcaf2609292a4de3555205709a7e076a79975da5312e85e5df8b1d9
+  fingerprint: 2c62632a7fcaf2609292a4de3555205709a7e076a79975da5312e85e5df8b1d9
+  sha1: sha256:a57fc9ab10d7785b8cb8df5d2458d5f28977f6cb162e3cef362349662beb0689
+  packages:
+  - bosh-google-cpi
+packages:
+- name: bosh-google-cpi
+  version: a20b5f7a5b65e1e1505bc745faae94d8d2d7d6cb45c30a15146c0669054d633d
+  fingerprint: a20b5f7a5b65e1e1505bc745faae94d8d2d7d6cb45c30a15146c0669054d633d
+  sha1: sha256:661e22f21b011b764ca3f48b3c0c0de581f0cbd1943bc5a82af7a1ff33ece70e
+  dependencies:
+  - golang-1-linux
+  - golang-1-darwin
+- name: golang-1-darwin
+  version: eb321857c2194ee3b57d0c2fd27472eca87e02770d757e704d1b5a093cdcf835
+  fingerprint: eb321857c2194ee3b57d0c2fd27472eca87e02770d757e704d1b5a093cdcf835
+  sha1: sha256:dfd81a1136cf2dfa59c31b22926bfcceb595b50a5d7b326a4c76af23e0b121c7
+  dependencies: []
+- name: golang-1-linux
+  version: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  fingerprint: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  sha1: sha256:ea489c35e1657d92b45f3f2419e192afab05b7ee0fbbef9a02bd569350fa9f82
+  dependencies: []
+license:
+  version: 341c961e5e930facdf95269bfaf14dfd465417bfd912a669c8c1d3e17b6c931c
+  fingerprint: 341c961e5e930facdf95269bfaf14dfd465417bfd912a669c8c1d3e17b6c931c
+  sha1: sha256:65b45344e017a29b060899cebce66db142ab16f721ec446d6b134658eaf6a0d7
