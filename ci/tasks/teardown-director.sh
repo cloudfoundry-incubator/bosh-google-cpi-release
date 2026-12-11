@@ -31,12 +31,15 @@ export BOSH_ENVIRONMENT="${google_address_director_ip}"
 export BOSH_CLIENT="admin"
 
 if [[ -f "${creds_file}" ]]; then
-  BOSH_CLIENT_SECRET="$(${BOSH_CLI} interpolate "${creds_file}" --path /admin_password)"
-  export BOSH_CLIENT_SECRET
-  BOSH_CA_CERT="$(${BOSH_CLI} interpolate "${creds_file}" --path /director_ssl/ca)"
-  export BOSH_CA_CERT
+  if BOSH_CLIENT_SECRET="$("${BOSH_CLI}" interpolate "${creds_file}" --path /admin_password)" \
+     && BOSH_CA_CERT="$("${BOSH_CLI}" interpolate "${creds_file}" --path /director_ssl/ca)"; then
+    export BOSH_CLIENT_SECRET BOSH_CA_CERT
+  else
+    echo "Cannot read director credentials, skipping BOSH-level cleanup"
+    BOSH_CLIENT_SECRET=""
+  fi
 
-  if "${BOSH_CLI}" env > /dev/null 2>&1; then
+  if [[ -n "${BOSH_CLIENT_SECRET}" ]] && "${BOSH_CLI}" env > /dev/null 2>&1; then
     while IFS=$'\t' read -r deployment _; do
       [[ -z "${deployment}" ]] && continue
       "${BOSH_CLI}" -n -d "${deployment}" delete-deployment --force || true
