@@ -37,11 +37,11 @@ if [[ -f "${creds_file}" ]]; then
   export BOSH_CA_CERT
 
   if "${BOSH_CLI}" env > /dev/null 2>&1; then
-    while IFS= read -r deployment; do
+    while IFS=$'\t' read -r deployment _; do
       [[ -z "${deployment}" ]] && continue
       "${BOSH_CLI}" -n -d "${deployment}" delete-deployment --force || true
     done < <("${BOSH_CLI}" deployments --column name 2>/dev/null || true)
-    "${BOSH_CLI}" -n clean-up --all
+    "${BOSH_CLI}" -n clean-up --all || true
   else
     echo "Director unreachable, skipping BOSH-level cleanup"
   fi
